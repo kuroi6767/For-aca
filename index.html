@@ -53,6 +53,7 @@
   <p class="sub">Ada sesuatu yang pengin aku sampein...</p>
   <div class="envelope" aria-hidden="true">💌</div>
   <button id="openBtn" type="button">Buka surat kecil ini ♡</button>
+  <audio id="bgMusic" src="acaa-song.m4a" preload="auto"></audio>
   <section class="message" id="message" aria-live="polite">
     Hai, Acaa. 💗<br><br>
     Aku cuma mau bilang, makasih ya sudah hadir dan jadi bagian dari hari-hariku.
@@ -63,7 +64,7 @@
     <br><br>
     Aku senang bisa mengenal kamu. Semoga kita bisa terus berbagi cerita,
     tawa, dan banyak kenangan baik. ❤️
-    <div class="sign">— seseorang yang sayang sama Acaa</div>
+    <div class="sign">— kembib sayang sama Acaa</div>
   </section>
   <div class="footer">dibuat khusus untuk Acaa · with love ♡</div>
 </main>
@@ -72,6 +73,8 @@
   const message=document.getElementById('message');
   btn.addEventListener('click',()=>{
     message.classList.add('show');
+    const music=document.getElementById('bgMusic');
+    music.play().catch(()=>{ /* Browser may block playback; retry is available after another tap. */ });
     btn.textContent='Suratnya sudah terbuka ♡';
     btn.disabled=true;
     for(let i=0;i<18;i++){
