@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe7f0">
+<title>For Acaa ♡</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    color:#713e55;
+    background:linear-gradient(145deg,#fff6f9,#ffe3ed 55%,#f9d8e8);
+    display:grid; place-items:center; padding:24px;
+  }
+  .glow{position:fixed;inset:auto; width:240px;height:240px;border-radius:50%;
+    background:#fff;filter:blur(70px);opacity:.55;pointer-events:none}
+  .glow.one{top:-80px;left:-60px}.glow.two{right:-80px;bottom:-90px;background:#ffb8d1}
+  .card{
+    position:relative;width:min(100%,520px);padding:34px 26px 30px;text-align:center;
+    border:1px solid rgba(255,255,255,.9);border-radius:28px;
+    background:rgba(255,255,255,.72);box-shadow:0 18px 60px rgba(174,91,126,.16);
+    backdrop-filter:blur(10px);
+  }
+  .tiny{font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c17a99}
+  h1{font-size:clamp(36px,9vw,54px);font-weight:normal;margin:12px 0 8px;color:#a94f78}
+  .sub{font:14px Arial,sans-serif;color:#a9788e;margin:0 0 24px}
+  .envelope{font-size:64px;margin:12px 0 18px;filter:drop-shadow(0 7px 8px #eab3c9)}
+  button{
+    border:0;border-radius:999px;padding:14px 25px;background:#d978a0;color:white;
+    font: bold 14px Arial,sans-serif;letter-spacing:.3px;cursor:pointer;
+    box-shadow:0 8px 18px rgba(190,92,133,.22);transition:transform .2s,background .2s
+  }
+  button:hover{transform:translateY(-2px);background:#c9618d}
+  .message{display:none;text-align:left;margin:26px auto 0;max-width:390px;
+    padding:22px 20px;border-radius:18px;background:#fff8fb;border:1px solid #f8dce7;
+    font-size:17px;line-height:1.8;animation:show .7s ease both}
+  .message.show{display:block}
+  .sign{text-align:right;margin-top:18px;color:#bd6b91;font-style:italic}
+  .footer{font:12px Arial,sans-serif;color:#c08ba1;margin-top:25px}
+  .heart{position:fixed;bottom:-30px;pointer-events:none;animation:floatUp linear forwards;opacity:.7}
+  @keyframes show{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main class="card">
+  <div class="tiny">a little note for someone special</div>
+  <h1>For Acaa ♡</h1>
+  <p class="sub">Ada sesuatu yang pengin aku sampein...</p>
+  <div class="envelope" aria-hidden="true">💌</div>
+  <button id="openBtn" type="button">Buka surat kecil ini ♡</button>
+  <section class="message" id="message" aria-live="polite">
+    Hai, Acaa. 💗<br><br>
+    Aku cuma mau bilang, makasih ya sudah hadir dan jadi bagian dari hari-hariku.
+    Mungkin aku nggak selalu pandai merangkai kata, tapi aku harap kamu tahu kalau
+    kamu itu berharga dan pantas mendapatkan banyak hal baik.<br><br>
+    Kalau harimu lagi berat, semoga kamu selalu punya alasan kecil untuk tersenyum.
+    Jangan lupa jaga diri, istirahat yang cukup, dan tetap jadi Acaa yang apa adanya.
+    <br><br>
+    Aku senang bisa mengenal kamu. Semoga kita bisa terus berbagi cerita,
+    tawa, dan banyak kenangan baik. ❤️
+    <div class="sign">— seseorang yang sayang sama Acaa</div>
+  </section>
+  <div class="footer">dibuat khusus untuk Acaa · with love ♡</div>
+</main>
+<script>
+  const btn=document.getElementById('openBtn');
+  const message=document.getElementById('message');
+  btn.addEventListener('click',()=>{
+    message.classList.add('show');
+    btn.textContent='Suratnya sudah terbuka ♡';
+    btn.disabled=true;
+    for(let i=0;i<18;i++){
+      setTimeout(()=>{
+        const h=document.createElement('span');
+        h.className='heart';h.textContent=['♡','💗','💕'][Math.floor(Math.random()*3)];
+        h.style.left=Math.random()*100+'vw';
+        h.style.fontSize=(14+Math.random()*18)+'px';
+        h.style.animationDuration=(4+Math.random()*3)+'s';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),7500);
+      },i*100);
+    }
+  });
+</script>
+</body>
+</html>
